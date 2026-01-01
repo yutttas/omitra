@@ -2,7 +2,6 @@ import { Briefcase, Heart, Zap, BookOpen, DollarSign } from 'lucide-react';
 import Card from './ui/Card';
 
 interface AdviceCardProps {
-  category: string;
   items: string[];
   icon: 'career' | 'relationships' | 'health' | 'learning' | 'finance';
 }
@@ -23,11 +22,7 @@ const categoryLabelMap = {
   finance: '金運・財務管理',
 };
 
-export default function AdviceCard({
-  category,
-  items,
-  icon,
-}: AdviceCardProps) {
+export default function AdviceCard({ items, icon }: AdviceCardProps) {
   const Icon = iconMap[icon];
   const label = categoryLabelMap[icon];
 

@@ -2,6 +2,7 @@ import { OmikujiData, Advice } from '@/types/omikuji';
 import OmikujiBadge from './OmikujiBadge';
 import AdviceCard from './AdviceCard';
 import Button from './ui/Button';
+import Image from 'next/image';
 import { useState } from 'react';
 
 interface OmikujiResultProps {
@@ -23,11 +24,15 @@ export default function OmikujiResult({
     <div className="max-w-4xl mx-auto space-y-8 fade-in">
       {/* 画像とおみくじタイプ */}
       <div className="text-center space-y-4">
-        <img
-          src={imageUrl}
-          alt="おみくじ"
-          className="max-w-sm mx-auto rounded-xl shadow-lg"
-        />
+        <div className="relative w-full max-w-sm mx-auto aspect-[3/4]">
+          <Image
+            src={imageUrl}
+            alt="おみくじ"
+            fill
+            className="rounded-xl shadow-lg object-contain"
+            unoptimized
+          />
+        </div>
         <div className="flex justify-center">
           <OmikujiBadge type={omikujiData.type} />
         </div>
@@ -71,31 +76,11 @@ export default function OmikujiResult({
           2026年の行動指針
         </h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <AdviceCard
-            category="career"
-            items={advice.career}
-            icon="career"
-          />
-          <AdviceCard
-            category="relationships"
-            items={advice.relationships}
-            icon="relationships"
-          />
-          <AdviceCard
-            category="health"
-            items={advice.health}
-            icon="health"
-          />
-          <AdviceCard
-            category="learning"
-            items={advice.learning}
-            icon="learning"
-          />
-          <AdviceCard
-            category="finance"
-            items={advice.finance}
-            icon="finance"
-          />
+          <AdviceCard items={advice.career} icon="career" />
+          <AdviceCard items={advice.relationships} icon="relationships" />
+          <AdviceCard items={advice.health} icon="health" />
+          <AdviceCard items={advice.learning} icon="learning" />
+          <AdviceCard items={advice.finance} icon="finance" />
         </div>
       </div>
 

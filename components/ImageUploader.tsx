@@ -3,8 +3,8 @@
 import { useCallback, useState } from 'react';
 import { useDropzone } from 'react-dropzone';
 import { Upload, X } from 'lucide-react';
+import Image from 'next/image';
 import { fileToBase64 } from '@/lib/utils';
-import Button from './ui/Button';
 
 interface ImageUploaderProps {
   onImageSelect: (imageBase64: string) => void;
@@ -58,12 +58,16 @@ export default function ImageUploader({ onImageSelect }: ImageUploaderProps) {
 
   if (preview) {
     return (
-      <div className="relative">
-        <img
-          src={preview}
-          alt="Uploaded omikuji"
-          className="w-full max-w-md mx-auto rounded-xl shadow-lg"
-        />
+      <div className="relative w-full max-w-md mx-auto">
+        <div className="relative w-full aspect-[3/4]">
+          <Image
+            src={preview}
+            alt="Uploaded omikuji"
+            fill
+            className="rounded-xl shadow-lg object-contain"
+            unoptimized
+          />
+        </div>
         <button
           onClick={handleRemove}
           className="absolute top-2 right-2 p-2 bg-white rounded-full shadow-md hover:bg-gray-100 transition-colors"
